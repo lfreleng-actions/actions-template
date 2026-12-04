@@ -2,6 +2,32 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2025 The Linux Foundation
 
+# pre-commit.ci runs for as long as its GitHub App covers this
+# repository, and falls back to its defaults when this block is absent:
+# it pushes autofix commits, which are unsigned, and runs every hook.
+# Remove the block once the App no longer covers the repository.
+ci:
+  autofix_prs: false
+  # Hooks the service's sandbox cannot run. gha-workflow-linter and
+  # aislop call the network. The Go hooks need a Go toolchain and
+  # golangci-lint on PATH, and eslint needs the project's node_modules.
+  skip:
+    - gha-workflow-linter
+    - aislop
+    - eslint
+    - go-fmt
+    - go-vet
+    - go-mod-tidy
+    - golangci-lint
+  autofix_commit_msg: |
+    Chore: Pre-commit autofixes
+
+    Signed-off-by: pre-commit-ci[bot] <pre-commit-ci@users.noreply.github.com>
+  autoupdate_commit_msg: |
+    Chore: Pre-commit autoupdate
+
+    Signed-off-by: pre-commit-ci[bot] <pre-commit-ci@users.noreply.github.com>
+
 # gitlint declares stages: [commit-msg]; without installing that hook
 # type it never runs. Hooks that declare no stage would otherwise run
 # again at commit-msg, so confine them to pre-commit.
